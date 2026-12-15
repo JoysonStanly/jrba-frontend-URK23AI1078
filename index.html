@@ -139,5 +139,9 @@
       <p class="footer-bottom">© 2026 Thendral Organics</p>
     </div>
   </footer>
+
+  <!-- cart.js must load first because app.js calls addToCart() from it -->
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
