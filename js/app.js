@@ -2,6 +2,7 @@
 // cart.js is loaded before this file, so addToCart() can be used here.
 
 // ---------- Page elements ----------
+// AI-assisted (Claude): find the page elements once and keep them in constants. Checked by me: not yet
 const searchInput = document.getElementById("search-input");
 const filterButtons = document.getElementById("filter-buttons");
 const productGrid = document.getElementById("product-grid");
@@ -9,6 +10,7 @@ const resultCount = document.getElementById("result-count");
 const statusMessage = document.getElementById("status");
 
 // ---------- State ----------
+// AI-assisted (Claude): variables that remember the products, the selected category and loading. Checked by me: not yet
 let allProducts = [];       // every product from data/products.json
 let activeCategory = "All"; // the selected category button
 let productsLoaded = false; // becomes true only after products.json loads successfully
@@ -36,7 +38,7 @@ async function loadProducts() {
   }
 }
 
-// Turns 120 into "₹120.00" (Indian rupee format)
+// AI-assisted (Claude): turn 120 into "₹120.00" (Indian rupee format). Checked by me: not yet
 function formatPrice(price) {
   return price.toLocaleString("en-IN", {
     style: "currency",
@@ -129,7 +131,7 @@ function getFilteredProducts() {
   });
 }
 
-// Filters the products, draws them and updates "Showing X of Y products"
+// AI-assisted (Claude): filter the products, draw them and update "Showing X of Y products". Checked by me: not yet
 function showProducts() {
   // If someone types before loading finishes (or after it failed), keep the status message
   if (!productsLoaded) {
