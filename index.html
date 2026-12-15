@@ -83,24 +83,11 @@
           </div>
         </div>
 
-        <p id="result-count" class="result-count" aria-live="polite">Showing 1 of 1 products</p>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
         <p id="status" class="status" aria-live="polite"></p>
 
-        <div id="product-grid" class="product-grid">
-          <!-- Sample card for Task 1. JavaScript will replace it with real products in Task 2. -->
-          <article class="product-card">
-            <img src="https://placehold.co/300x200?text=P01" alt="Foxtail Millet 1 kg" width="300" height="200">
-            <div class="product-body">
-              <p class="product-category">Millets</p>
-              <h3 class="product-name">Foxtail Millet 1 kg</h3>
-              <p class="product-price">₹120.00</p>
-              <p class="stock in-stock">In stock</p>
-              <div class="product-actions">
-                <button type="button" class="btn btn-primary add-btn">Add to cart</button>
-              </div>
-            </div>
-          </article>
-        </div>
+        <!-- Product cards are created by js/app.js from data/products.json -->
+        <div id="product-grid" class="product-grid"></div>
       </div>
     </section>
 
