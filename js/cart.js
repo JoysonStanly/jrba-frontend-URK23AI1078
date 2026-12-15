@@ -13,7 +13,10 @@ function addToCart(product) {
 
 function removeFromCart(id) {
   const index = cart.findIndex(item => item.id === id);
-  cart.splice(index);
+  if (index === -1) {
+    return; // no item with this id, so leave the cart unchanged
+  }
+  cart.splice(index, 1);
 }
 
 function getCartTotal() {
