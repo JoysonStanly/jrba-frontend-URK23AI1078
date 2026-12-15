@@ -344,6 +344,12 @@ a {
   border-color: var(--color-primary);
 }
 
+/* Placeholder text must also pass 4.5:1 contrast. Some browsers make it lighter, so set it ourselves */
+#search-input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
 .filter-buttons {
   display: flex;
   flex-wrap: wrap;
