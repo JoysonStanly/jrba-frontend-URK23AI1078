@@ -1,0 +1,566 @@
+/* =========================================================
+   Thendral Organics – Shop
+   Mobile-first: the styles at the top are for small screens.
+   Media queries at the bottom add changes for wider screens.
+   ========================================================= */
+
+/* AI-assisted (Claude): brand colours and shared values as CSS variables. Checked by me: not yet */
+:root {
+  /* Mandatory brand colours */
+  --color-primary: #2E7D32;
+  --color-bg: #FFF8E1;
+  --color-text: #1B1B1B;
+
+  /* Extra colours, used only where needed (text colours pass 4.5:1 contrast) */
+  --color-primary-dark: #1B5E20;
+  --color-primary-light: #E8F5E9;
+  --color-surface: #FFFFFF;
+  --color-muted: #555555;
+  --color-border: #E6DDC4;
+  --color-input-border: #767676;
+  --color-danger: #B71C1C;
+  --color-danger-light: #FDECEA;
+
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 4px 8px rgba(0, 0, 0, 0.1), 0 12px 24px rgba(0, 0, 0, 0.08);
+
+  /* Space kept above a section when a nav link scrolls to it (sticky header height) */
+  --header-offset: 8rem;
+}
+
+/* AI-assisted (Claude): base styles for the whole page. Checked by me: not yet */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+a {
+  color: var(--color-primary-dark);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: var(--header-offset);
+}
+
+/* AI-assisted (Claude): visible keyboard focus and skip link. Checked by me: not yet */
+:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background-color: var(--color-primary-dark);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* AI-assisted (Claude): header, brand, navigation and cart summary. Checked by me: not yet */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+/* On small screens the nav moves to its own row below the brand and cart */
+.main-nav {
+  order: 3;
+  width: 100%;
+}
+
+.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-nav a {
+  display: inline-block;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.main-nav a:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+.cart-summary {
+  margin: 0;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* AI-assisted (Claude): hero section card. Checked by me: not yet */
+.hero {
+  padding-top: 1.5rem;
+}
+
+.hero-card {
+  padding: 2.5rem 1.5rem;
+  border-radius: 20px;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.hero-eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 16ch;
+  font-size: clamp(2rem, 4vw + 1rem, 3.25rem);
+}
+
+.hero-tagline {
+  max-width: 40ch;
+  margin: 0 0 1.5rem;
+  font-size: 1.125rem;
+}
+
+.hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-highlights li {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* The dark focus outline is hard to see on green, so use cream inside the hero */
+.hero :focus-visible {
+  outline-color: var(--color-bg);
+}
+
+/* AI-assisted (Claude): shared button styles. Checked by me: not yet */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-primary:disabled {
+  background-color: #E6E6E6;
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+.btn-light {
+  background-color: var(--color-bg);
+  color: var(--color-primary-dark);
+}
+
+.btn-light:hover {
+  background-color: #FFFFFF;
+}
+
+/* AI-assisted (Claude): products section, search box and category buttons. Checked by me: not yet */
+.products {
+  padding: 3rem 0;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.75rem, 2vw + 1rem, 2.25rem);
+  color: var(--color-primary-dark);
+}
+
+.section-heading p {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+  margin: 1.5rem 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.search-box {
+  flex: 1 1 16rem;
+}
+
+.filter-group {
+  flex: 0 1 auto;
+}
+
+.search-box label,
+.filter-label {
+  display: block;
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+}
+
+#search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--color-input-border);
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: var(--color-text);
+  font: inherit;
+}
+
+#search-input:hover {
+  border-color: var(--color-primary);
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  color: var(--color-primary-dark);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover {
+  background-color: var(--color-primary-light);
+}
+
+/* The selected category is filled green. aria-pressed="true" marks it for screen readers too */
+.filter-btn[aria-pressed="true"] {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.result-count {
+  margin: 0 0 1rem;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+/* AI-assisted (Claude): loading and error message box. Checked by me: not yet */
+.status {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+.status:empty {
+  display: none;
+}
+
+.status.is-error {
+  background-color: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+/* AI-assisted (Claude): product grid (1 column on mobile) and product cards. Checked by me: not yet */
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background-color: var(--color-primary-light);
+}
+
+.product-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem;
+}
+
+.product-category {
+  margin: 0;
+  color: var(--color-primary-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.product-name {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+}
+
+.product-price {
+  margin: 0.25rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.stock {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.in-stock {
+  color: var(--color-primary-dark);
+}
+
+.out-of-stock {
+  color: var(--color-danger);
+}
+
+/* margin-top: auto pushes the button to the bottom so buttons line up across cards */
+.product-actions {
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.add-btn {
+  width: 100%;
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 2rem 1rem;
+  border: 1px dashed var(--color-input-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  text-align: center;
+  font-weight: 600;
+}
+
+/* AI-assisted (Claude): about section. Checked by me: not yet */
+.about {
+  padding: 3rem 0;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.about-points {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-points li {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+}
+
+.about-points strong {
+  display: block;
+  color: var(--color-primary-dark);
+  font-size: 1.0625rem;
+}
+
+/* AI-assisted (Claude): footer. Checked by me: not yet */
+.site-footer {
+  padding: 2.5rem 0 1rem;
+  background-color: var(--color-primary-dark);
+  color: #FFFFFF;
+}
+
+.footer-inner {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.site-footer p {
+  margin: 0 0 0.5rem;
+}
+
+.footer-brand {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.footer-heading {
+  font-size: 1.125rem;
+}
+
+.site-footer address {
+  font-style: normal;
+}
+
+.footer-bottom {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 0.875rem;
+}
+
+/* AI-assisted (Claude): turn off movement for people who ask for reduced motion. Checked by me: not yet */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  .product-card:hover {
+    transform: none;
+  }
+}
