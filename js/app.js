@@ -11,6 +11,7 @@ const statusMessage = document.getElementById("status");
 // ---------- State ----------
 let allProducts = [];       // every product from data/products.json
 let activeCategory = "All"; // the selected category button
+let productsLoaded = false; // becomes true only after products.json loads successfully
 
 // AI-assisted (Claude): load the products with fetch, async/await and try/catch. Checked by me: not yet
 async function loadProducts() {
@@ -25,10 +26,12 @@ async function loadProducts() {
     }
 
     allProducts = await response.json();
+    productsLoaded = true;
     statusMessage.textContent = ""; // remove the loading message
     showProducts();
   } catch (error) {
     console.error("Could not load products:", error);
+    statusMessage.classList.add("is-error"); // red error style from style.css
     statusMessage.textContent = "Sorry, products could not be loaded. Please refresh.";
   }
 }
@@ -67,6 +70,8 @@ function createProductCard(product) {
   price.className = "product-price";
   price.textContent = formatPrice(product.price);
 
+  const stock = document.createElement("p");
+
   const actions = document.createElement("div");
   actions.className = "product-actions";
 
@@ -74,12 +79,22 @@ function createProductCard(product) {
   button.type = "button";
   button.className = "btn btn-primary add-btn";
   button.textContent = "Add to cart";
-  button.addEventListener("click", function () {
-    addToCart(product);
-  });
+
+  if (product.inStock) {
+    stock.className = "stock in-stock";
+    stock.textContent = "In stock";
+    button.addEventListener("click", function () {
+      addToCart(product);
+    });
+  } else {
+    // Out of stock is shown as text (not only colour), and the button cannot be clicked
+    stock.className = "stock out-of-stock";
+    stock.textContent = "Out of stock";
+    button.disabled = true;
+  }
 
   actions.appendChild(button);
-  body.append(category, name, price, actions);
+  body.append(category, name, price, stock, actions);
   card.append(image, body);
   return card;
 }
@@ -116,6 +131,11 @@ function getFilteredProducts() {
 
 // Filters the products, draws them and updates "Showing X of Y products"
 function showProducts() {
+  // If someone types before loading finishes (or after it failed), keep the status message
+  if (!productsLoaded) {
+    return;
+  }
+
   const filteredProducts = getFilteredProducts();
   renderProducts(filteredProducts);
   resultCount.textContent = "Showing " + filteredProducts.length + " of " + allProducts.length + " products";
