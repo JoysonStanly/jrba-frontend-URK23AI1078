@@ -449,6 +449,7 @@ a {
   margin: 0;
   font-family: var(--font-body);
   font-size: 1.0625rem;
+  text-wrap: balance; /* evens out the two lines of long names, so "L" is not left alone */
 }
 
 .product-price {
