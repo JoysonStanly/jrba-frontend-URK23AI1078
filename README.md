@@ -79,4 +79,4 @@ The search box listens for the `input` event, so results update while you type. 
 - `getCartTotal()`: adds up price × quantity for every item
 - `renderCart()`: updates the item count and total in the header
 
-The cart code was written by a previous freelancer and contained bugs. The bugs are being fixed one at a time. Each fix is recorded in [BUGS.md](BUGS.md) and has its own Git commit starting with `Fix:`.
+The cart code was written by a previous freelancer and contained six bugs. Each bug was fixed in its own Git commit starting with `Fix:`, and all six are explained in [BUGS.md](BUGS.md).
