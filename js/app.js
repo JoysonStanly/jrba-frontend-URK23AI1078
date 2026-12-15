@@ -9,7 +9,8 @@ const resultCount = document.getElementById("result-count");
 const statusMessage = document.getElementById("status");
 
 // ---------- State ----------
-let allProducts = []; // every product from data/products.json
+let allProducts = [];       // every product from data/products.json
+let activeCategory = "All"; // the selected category button
 
 // AI-assisted (Claude): load the products with fetch, async/await and try/catch. Checked by me: not yet
 async function loadProducts() {
@@ -25,7 +26,7 @@ async function loadProducts() {
 
     allProducts = await response.json();
     statusMessage.textContent = ""; // remove the loading message
-    renderProducts(allProducts);
+    showProducts();
   } catch (error) {
     console.error("Could not load products:", error);
     statusMessage.textContent = "Sorry, products could not be loaded. Please refresh.";
@@ -83,15 +84,60 @@ function createProductCard(product) {
   return card;
 }
 
-// AI-assisted (Claude): replace the grid contents with cards for the given products. Checked by me: not yet
+// AI-assisted (Claude): replace the grid contents with cards, or a message when nothing matches. Checked by me: not yet
 function renderProducts(products) {
   productGrid.replaceChildren(); // remove the old cards
+
+  if (products.length === 0) {
+    const message = document.createElement("p");
+    message.className = "no-results";
+    message.textContent = "No products match your search.";
+    productGrid.appendChild(message);
+    return;
+  }
 
   products.forEach(function (product) {
     productGrid.appendChild(createProductCard(product));
   });
-
-  resultCount.textContent = "Showing " + products.length + " of " + allProducts.length + " products";
 }
+
+// AI-assisted (Claude): keep only products that match BOTH the category and the search text. Checked by me: not yet
+function getFilteredProducts() {
+  // trim() ignores extra spaces; toLowerCase() makes "MILLET" and "millet" the same
+  const searchText = searchInput.value.trim().toLowerCase();
+
+  return allProducts.filter(function (product) {
+    const matchesCategory = activeCategory === "All" || product.category === activeCategory;
+    // An empty search text is found inside every name, so it matches every product
+    const matchesSearch = product.name.toLowerCase().includes(searchText);
+    return matchesCategory && matchesSearch;
+  });
+}
+
+// Filters the products, draws them and updates "Showing X of Y products"
+function showProducts() {
+  const filteredProducts = getFilteredProducts();
+  renderProducts(filteredProducts);
+  resultCount.textContent = "Showing " + filteredProducts.length + " of " + allProducts.length + " products";
+}
+
+// Live search: the "input" event fires on every key press, paste, or when the search is cleared
+searchInput.addEventListener("input", showProducts);
+
+// AI-assisted (Claude): category buttons – mark the clicked one as pressed and refilter. Checked by me: not yet
+const categoryButtons = filterButtons.querySelectorAll("button");
+
+categoryButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    activeCategory = button.dataset.category;
+
+    // aria-pressed tells screen readers which button is selected; the CSS uses it for the green style
+    categoryButtons.forEach(function (otherButton) {
+      otherButton.setAttribute("aria-pressed", otherButton === button ? "true" : "false");
+    });
+
+    showProducts();
+  });
+});
 
 loadProducts();
