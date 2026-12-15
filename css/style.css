@@ -28,8 +28,9 @@
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
   --shadow-hover: 0 4px 8px rgba(0, 0, 0, 0.1), 0 12px 24px rgba(0, 0, 0, 0.08);
 
-  /* Space kept above a section when a nav link scrolls to it (sticky header height) */
-  --header-offset: 8rem;
+  /* Space kept at the top when the page scrolls to a section or a focused element.
+     The header only becomes sticky from 600px, so on phones this stays small. */
+  --header-offset: 1rem;
 }
 
 /* AI-assisted (Claude): base styles for the whole page. Checked by me: not yet */
@@ -39,8 +40,11 @@
   box-sizing: border-box;
 }
 
+/* scroll-padding-top stops the sticky header from covering a section (after a nav click)
+   or a focused control (when tabbing with the keyboard) */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-offset);
 }
 
 body {
@@ -77,11 +81,6 @@ a {
   padding: 0 1rem;
 }
 
-section[id],
-footer[id] {
-  scroll-margin-top: var(--header-offset);
-}
-
 /* AI-assisted (Claude): visible keyboard focus and skip link. Checked by me: not yet */
 :focus-visible {
   outline: 3px solid var(--color-text);
@@ -106,9 +105,6 @@ footer[id] {
 
 /* AI-assisted (Claude): header, brand, navigation and cart summary. Checked by me: not yet */
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
   background-color: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
@@ -190,10 +186,23 @@ footer[id] {
 }
 
 .hero-card {
+  position: relative;
+  overflow: hidden;
   padding: 2.5rem 1.5rem;
   border-radius: 20px;
   background-color: var(--color-primary);
   color: #FFFFFF;
+}
+
+/* Large faint leaf: decoration only, hidden on smaller screens so it never sits behind text */
+.hero-art {
+  display: none;
+  position: absolute;
+  right: -2rem;
+  bottom: -3rem;
+  width: 22rem;
+  height: 22rem;
+  color: rgba(255, 255, 255, 0.12);
 }
 
 .hero-eyebrow {
@@ -541,8 +550,8 @@ footer[id] {
   font-style: normal;
 }
 
-.footer-bottom {
-  margin-top: 1.5rem;
+.site-footer .footer-bottom {
+  margin: 1.5rem 0 0;
   padding-top: 1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.3);
   font-size: 0.875rem;
@@ -562,5 +571,69 @@ footer[id] {
 
   .product-card:hover {
     transform: none;
+  }
+}
+
+/* =========================================================
+   Responsive layout (mobile-first)
+   Below 600px: the base styles above (1 product column).
+   min-width means "apply from this width and wider".
+   ========================================================= */
+
+/* AI-assisted (Claude): tablet layout from 600px, 2 product columns and a sticky header. Checked by me: not yet */
+@media (min-width: 600px) {
+  :root {
+    --header-offset: 7.5rem;
+  }
+
+  /* From 600px the header fits in two rows, so it can stay visible while scrolling */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-card {
+    padding: 3.5rem 3rem;
+  }
+
+  .main-nav ul {
+    justify-content: flex-start;
+  }
+
+  .about-points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* AI-assisted (Claude): desktop layout from 1024px, 4 product columns and a one-row header. Checked by me: not yet */
+@media (min-width: 1024px) {
+  :root {
+    --header-offset: 5rem;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .main-nav {
+    order: 0;
+    width: auto;
+  }
+
+  .hero-card {
+    padding: 4.5rem 4rem;
+  }
+
+  .hero-art {
+    display: block;
   }
 }
