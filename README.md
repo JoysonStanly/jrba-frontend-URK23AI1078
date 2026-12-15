@@ -27,7 +27,7 @@ There are no frameworks, libraries, npm packages or build steps. Product images 
 - Prices in Indian rupees, e.g. ₹120.00
 - Out-of-stock products show "Out of stock" and their Add to cart button is disabled
 - Cart summary in the header: `Cart: 0 items | ₹0.00`
-- Accessibility: visible search label, `aria-pressed` on category buttons, `aria-live` result count, visible keyboard focus, skip link and text (not only colour) for stock status
+- Accessibility: visible search label, `aria-pressed` on category buttons, result count and cart summary announced to screen readers (`aria-live`), visible keyboard focus, skip link and text (not only colour) for stock status
 
 ## Project structure
 

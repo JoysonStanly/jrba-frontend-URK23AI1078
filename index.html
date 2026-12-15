@@ -31,7 +31,8 @@
         </ul>
       </nav>
 
-      <p class="cart-summary">Cart: <span id="cart-count">0</span> items | <span id="cart-total">₹0.00</span></p>
+      <!-- aria-live reads cart changes aloud to screen reader users; aria-atomic reads the whole line, not just the changed number -->
+      <p class="cart-summary" aria-live="polite" aria-atomic="true">Cart: <span id="cart-count">0</span> items | <span id="cart-total">₹0.00</span></p>
     </div>
   </header>
 
