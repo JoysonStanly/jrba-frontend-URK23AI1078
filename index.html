@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Thendral Organics is an organic food shop in Coimbatore selling millets, cold-pressed oils, spices and healthy snacks.">
+  <title>Thendral Organics – Shop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- AI-assisted (Claude): header with brand, navigation and cart summary. Checked by me: not yet -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M6.05 8.05c-2.73 2.73-2.73 7.15-.02 9.88 1.47-3.4 4.09-6.24 7.36-7.93-2.77 2.34-4.71 5.61-5.39 9.32 2.6 1.23 5.8.78 7.95-1.37C19.43 14.47 20 4 20 4S9.53 4.57 6.05 8.05z"/>
+        </svg>
+        Thendral Organics
+      </a>
+
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <p class="cart-summary">Cart: <span id="cart-count">0</span> items | <span id="cart-total">₹0.00</span></p>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- AI-assisted (Claude): hero section with the only h1, tagline and Shop now link. Checked by me: not yet -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <p class="hero-eyebrow">Organic food shop · Gandhipuram, Coimbatore</p>
+          <h1>Healthy eating, the traditional way</h1>
+          <p class="hero-tagline">Fresh millets and cold-pressed oils from local farms.</p>
+          <a class="btn btn-light" href="#products">Shop now</a>
+          <ul class="hero-highlights">
+            <li>Millets</li>
+            <li>Cold-pressed oils</li>
+            <li>Spices</li>
+            <li>Healthy snacks</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI-assisted (Claude): products section with search, category buttons, result count, status and grid. Checked by me: not yet -->
+    <section id="products" class="products">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Our products</h2>
+          <p>Search by name or choose a category to find what you need.</p>
+        </div>
+
+        <div class="controls">
+          <div class="search-box">
+            <label for="search-input">Search products</label>
+            <input type="search" id="search-input" name="search" placeholder="Try millet or oil" autocomplete="off">
+          </div>
+
+          <div class="filter-group">
+            <p class="filter-label">Category</p>
+            <div id="filter-buttons" class="filter-buttons">
+              <button type="button" class="filter-btn" data-category="All" aria-pressed="true">All</button>
+              <button type="button" class="filter-btn" data-category="Millets" aria-pressed="false">Millets</button>
+              <button type="button" class="filter-btn" data-category="Oils" aria-pressed="false">Oils</button>
+              <button type="button" class="filter-btn" data-category="Spices" aria-pressed="false">Spices</button>
+              <button type="button" class="filter-btn" data-category="Snacks" aria-pressed="false">Snacks</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="result-count" class="result-count" aria-live="polite">Showing 1 of 1 products</p>
+        <p id="status" class="status" aria-live="polite"></p>
+
+        <div id="product-grid" class="product-grid">
+          <!-- Sample card for Task 1. JavaScript will replace it with real products in Task 2. -->
+          <article class="product-card">
+            <img src="https://placehold.co/300x200?text=P01" alt="Foxtail Millet 1 kg" width="300" height="200">
+            <div class="product-body">
+              <p class="product-category">Millets</p>
+              <h3 class="product-name">Foxtail Millet 1 kg</h3>
+              <p class="product-price">₹120.00</p>
+              <p class="stock in-stock">In stock</p>
+              <div class="product-actions">
+                <button type="button" class="btn btn-primary add-btn">Add to cart</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI-assisted (Claude): about section linked from the About nav item. Checked by me: not yet -->
+    <section id="about" class="about">
+      <div class="container">
+        <div class="section-heading">
+          <h2>About Thendral Organics</h2>
+          <p>Thendral Organics is a small organic food shop in Gandhipuram, Coimbatore, run by Mr. Karthik. We bring you millets, cold-pressed oils, spices and healthy snacks from local farms.</p>
+        </div>
+        <ul class="about-points">
+          <li><strong>From local farms</strong> Our products come from farms around Coimbatore.</li>
+          <li><strong>Traditional foods</strong> Millets, cold-pressed oils and spices for everyday cooking.</li>
+          <li><strong>Healthy snacks</strong> Tasty millet-based snacks for the whole family.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- AI-assisted (Claude): footer with the exact business contact details. Checked by me: not yet -->
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Thendral Organics</p>
+        <p>Organic millets, cold-pressed oils, spices and healthy snacks from local farms.</p>
+      </div>
+      <div>
+        <h2 class="footer-heading">Contact us</h2>
+        <address>
+          <p>Address: 12, Gandhipuram, Coimbatore – 641012</p>
+          <p>WhatsApp: 98765 43210</p>
+        </address>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Thendral Organics</p>
+    </div>
+  </footer>
+</body>
+</html>
