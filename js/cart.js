@@ -17,6 +17,7 @@ function removeFromCart(id) {
     return; // no item with this id, so leave the cart unchanged
   }
   cart.splice(index, 1);
+  renderCart();
 }
 
 function getCartTotal() {
